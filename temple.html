@@ -1,0 +1,267 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'PingFang SC'; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 13.0px 'PingFang SC'; font-kerning: none}
+    span.s3 {font: 13.0px Courier; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="utf-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;</span><span class="s2">山寺</span><span class="s1"> · 3D </span><span class="s2">寺庙漫游</span><span class="s1">&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">:root{color-scheme:dark;--bg:#14182e;--ink:#f6efe2;--gold:#e2b04a;--red:#b3342b}</span></p>
+<p class="p1"><span class="s1">html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Songti SC","STSong",Georgia,serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</span></p>
+<p class="p1"><span class="s1">canvas{display:block;width:100%;height:100%}</span></p>
+<p class="p1"><span class="s1">#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;pointer-events:none}</span></p>
+<p class="p1"><span class="s1">#top b{font-size:22px;letter-spacing:.2em;color:var(--gold)}</span></p>
+<p class="p1"><span class="s1">#top span{display:block;font-size:13px;opacity:.75;margin-top:2px}</span></p>
+<p class="p1"><span class="s1">#cap{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);max-width:420px;margin:0 auto;padding:12px 14px;background:rgba(20,24,46,.85);border-left:3px solid var(--red);font-size:15px;line-height:1.6;opacity:0;transition:opacity .25s;pointer-events:none}</span></p>
+<p class="p1"><span class="s1">#cap.on{opacity:1}</span></p>
+<p class="p1"><span class="s1">#cap i{display:block;font-style:normal;font-size:18px;color:var(--gold);margin-bottom:2px}</span></p>
+<p class="p1"><span class="s1">#stick{position:fixed;left:calc(env(safe-area-inset-left,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 28px);width:110px;height:110px;border-radius:50%;border:2px solid rgba(246,239,226,.35);background:rgba(246,239,226,.06)}</span></p>
+<p class="p1"><span class="s1">#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:var(--gold);opacity:.85}</span></p>
+<p class="p1"><span class="s1">#act{position:fixed;right:calc(env(safe-area-inset-right,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 40px);width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);background:rgba(179,52,43,.92);color:var(--ink);font:inherit;font-size:22px;letter-spacing:.1em;display:none;touch-action:manipulation}</span></p>
+<p class="p1"><span class="s1">#act.on{display:block}</span></p>
+<p class="p1"><span class="s1">#act:active{transform:scale(.94)}</span></p>
+<p class="p1"><span class="s1">@media (hover:hover) and (pointer:fine){#stick{display:none}#cap{bottom:40px}}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="top"&gt;&lt;b&gt;</span><span class="s2">山寺</span><span class="s1">&lt;/b&gt;&lt;span id="hint"&gt;</span><span class="s2">左下摇杆移动，拖动屏幕转头。从山门走进去，大殿里可以敲木鱼、点香。</span><span class="s1">&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="cap"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="stick"&gt;&lt;div id="knob"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;button id="act"&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">const T=THREE;</span></p>
+<p class="p1"><span class="s1">if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.getElementById('hint').textContent='WASD </span><span class="s2">或方向键移动，按住鼠标拖动转头。从山门走进去，大殿里靠近木鱼或香炉后按</span><span class="s1"> E </span><span class="s2">互动。</span><span class="s1">';</span></p>
+<p class="p1"><span class="s1">const R=new T.WebGLRenderer({antialias:true});</span></p>
+<p class="p1"><span class="s1">R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(R.domElement);</span></p>
+<p class="p1"><span class="s1">const S=new T.Scene();</span></p>
+<p class="p1"><span class="s1">{const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#090c20');gr.addColorStop(.6,'#1c2145');gr.addColorStop(1,'#4a3a5e');g.fillStyle=gr;g.fillRect(0,0,2,256);S.background=new T.CanvasTexture(c)}</span></p>
+<p class="p1"><span class="s1">S.fog=new T.Fog(0x23274a,14,85);</span></p>
+<p class="p1"><span class="s1">const C=new T.PerspectiveCamera(70,1,.1,160);C.rotation.order='YXZ';C.position.set(0,1.6,26);</span></p>
+<p class="p1"><span class="s1">function fit(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}</span></p>
+<p class="p1"><span class="s1">addEventListener('resize',fit);fit();</span></p>
+<p class="p1"><span class="s1">S.add(new T.HemisphereLight(0x9aa6ff,0x2a2230,.95));</span></p>
+<p class="p1"><span class="s1">const moonL=new T.DirectionalLight(0xc8d4ff,.5);moonL.position.set(-20,30,-10);S.add(moonL);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const LAC=0xb3342b,GOLD=0xe2b04a,DARK=0x2c2c38,STONE=0x7b776f;</span></p>
+<p class="p1"><span class="s1">function mk(geo,col,x,y,z,basic){const m=new T.Mesh(geo,basic?new T.MeshBasicMaterial({color:col}):new T.MeshLambertMaterial({color:col}));m.position.set(x,y,z);S.add(m);return m}</span></p>
+<p class="p1"><span class="s1">const box=(w,h,d,c,x,y,z)=&gt;mk(new T.BoxGeometry(w,h,d),c,x,y,z);</span></p>
+<p class="p1"><span class="s1">const cyl=(a,b,h,c,x,y,z)=&gt;mk(new T.CylinderGeometry(a,b,h,14),c,x,y,z);</span></p>
+<p class="p1"><span class="s1">const rt=(()=&gt;{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#4a4d66';g.fillRect(0,0,64,64);g.fillStyle='#2a2b3c';for(let i=0;i&lt;8;i++)g.fillRect(i*8,0,3,64);g.fillStyle='#5c6082';g.fillRect(0,58,64,6);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(10,3);return t})();</span></p>
+<p class="p1"><span class="s1">const ridgeM=new T.MeshLambertMaterial({color:GOLD});</span></p>
+<p class="p1"><span class="s1">function roof(hw,hd,h,c,x,y,z){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const g=new T.PlaneGeometry(2,2,36,36);g.rotateX(-Math.PI/2);const p=g.attributes.position;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;p.count;i++){const u=p.getX(i),v=p.getZ(i),au=Math.abs(u),av=Math.abs(v),m=Math.max(av,Math.max(0,(au-.55)/.45)),e=Math.max(0,(au-.7)/.3)*Math.max(0,(av-.7)/.3);p.setY(i,h*Math.pow(1-m,1.7)+.9*Math.pow(e,1.5))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>g.computeVertexNormals();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const r=new T.Mesh(g,new T.MeshLambertMaterial({map:rt,side:T.DoubleSide}));r.position.set(x,y,z);r.scale.set(hw,1,hd);S.add(r);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const rg=new T.Mesh(new T.BoxGeometry(hw*1.1,.2,.32),ridgeM);rg.position.set(x,y+h+.08,z);S.add(rg);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>[-1,1].forEach(s=&gt;{const o=new T.Mesh(new T.ConeGeometry(.2,.7,6),ridgeM);o.position.set(x+s*hw*.58,y+h+.45,z);o.rotation.z=-s*.35;S.add(o)});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return r}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ground + courtyard</span></p>
+<p class="p1"><span class="s1">mk(new T.PlaneGeometry(200,200),0x1d2a25,0,0,0).rotation.x=-Math.PI/2;</span></p>
+<p class="p1"><span class="s1">const fc=document.createElement('canvas');fc.width=fc.height=128;const fg=fc.getContext('2d');</span></p>
+<p class="p1"><span class="s1">fg.fillStyle='#8a867e';fg.fillRect(0,0,128,128);fg.strokeStyle='#5f5b55';fg.lineWidth=3;fg.strokeRect(1,1,126,126);</span></p>
+<p class="p1"><span class="s1">const ft=new T.CanvasTexture(fc);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(14,20);</span></p>
+<p class="p1"><span class="s1">const cy=new T.Mesh(new T.PlaneGeometry(28,40),new T.MeshLambertMaterial({map:ft}));</span></p>
+<p class="p1"><span class="s1">cy.rotation.x=-Math.PI/2;cy.position.set(0,.02,-2);S.add(cy);</span></p>
+<p class="p1"><span class="s1">const pth=new T.Mesh(new T.PlaneGeometry(4,16),new T.MeshLambertMaterial({map:ft}));pth.rotation.x=-Math.PI/2;pth.position.set(0,.02,20);S.add(pth);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// sky</span></p>
+<p class="p1"><span class="s1">const sp=[];for(let i=0;i&lt;400;i++){const a=Math.random()*6.283,b=Math.random()*1.2+.12,r=95;sp.push(Math.cos(a)*Math.cos(b)*r,Math.sin(b)*r,Math.sin(a)*Math.cos(b)*r)}</span></p>
+<p class="p1"><span class="s1">const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));</span></p>
+<p class="p1"><span class="s1">S.add(new T.Points(sg,new T.PointsMaterial({color:0xfff2d6,size:.7,fog:false})));</span></p>
+<p class="p1"><span class="s1">const moon=mk(new T.SphereGeometry(5,24,16),0xfff2d6,-35,48,-90,true);moon.material.fog=false;</span></p>
+<p class="p1"><span class="s1">for(let i=0;i&lt;9;i++){const h=18+Math.random()*22,m=mk(new T.ConeGeometry(14+Math.random()*10,h,6),0x232a4a,-80+i*20,h/2-1,-75-Math.random()*15);m.material.fog=true}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// walls</span></p>
+<p class="p1"><span class="s1">const WC=0x8a2a24;</span></p>
+<p class="p1"><span class="s1">function wall(x0,x1,z0,z1,h){box(x1-x0,h,z1-z0,WC,(x0+x1)/2,h/2,(z0+z1)/2);box(x1-x0+.3,.25,z1-z0+.3,DARK,(x0+x1)/2,h+.12,(z0+z1)/2)}</span></p>
+<p class="p1"><span class="s1">const AB=[[-14.25,-13.75,-19,12],[13.75,14.25,-19,12],[-14,-3.5,11.75,12.25],[3.5,14,11.75,12.25],[-14.25,14.25,-19.2,-18.8]];</span></p>
+<p class="p1"><span class="s1">AB.forEach(b=&gt;wall(b[0],b[1],b[2],b[3],2.6));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// hall</span></p>
+<p class="p1"><span class="s1">const PY=1.2,CZ=-14;</span></p>
+<p class="p1"><span class="s1">box(21,PY,10,0x8f8b83,0,PY/2,-14);</span></p>
+<p class="p1"><span class="s1">for(let j=0;j&lt;4;j++)box(21,PY*(j+1)/4,.6,0x9a968e,0,PY*(j+1)/8,-6.9-j*.6);</span></p>
+<p class="p1"><span class="s1">box(16.4,4.5,.4,WC,0,PY+2.25,-17.9);</span></p>
+<p class="p1"><span class="s1">box(.4,4.5,5,WC,-8,PY+2.25,-15.5);box(.4,4.5,5,WC,8,PY+2.25,-15.5);</span></p>
+<p class="p1"><span class="s1">const PX=[-7.5,-4.5,-1.5,1.5,4.5,7.5];</span></p>
+<p class="p1"><span class="s1">const CIR=[];</span></p>
+<p class="p1"><span class="s1">PX.forEach(x=&gt;{cyl(.36,.4,4.5,LAC,x,PY+2.25,-10.2);CIR.push([x,-10.2,.55]);cyl(.55,.62,.3,0x9a968e,x,PY+.15,-10.2);cyl(.43,.43,.1,GOLD,x,PY+.4,-10.2);cyl(.43,.43,.1,GOLD,x,PY+3.8,-10.2);box(1.2,.2,.8,GOLD,x,PY+3.95,-10.2);box(.8,.2,.5,0x7a2b22,x,PY+3.7,-10.55)});</span></p>
+<p class="p1"><span class="s1">const lt=(()=&gt;{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle='#d9a441';g.lineWidth=5;for(let i=-128;i&lt;=256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i+128,128);g.moveTo(i+128,0);g.lineTo(i,128);g.stroke()}g.strokeRect(0,0,128,128);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,2.6);return t})();</span></p>
+<p class="p1"><span class="s1">[-6,-3,3,6].forEach(x=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const w=new T.Mesh(new T.PlaneGeometry(3,2.6),new T.MeshBasicMaterial({map:lt,color:0xe8b050,transparent:true,alphaTest:.4,side:T.DoubleSide}));w.position.set(x,PY+2,-10.2);S.add(w);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>box(3,.5,.12,0x8a2a24,x,PY+.45,-10.2);box(3,.7,.12,0x7a2b22,x,PY+3.65,-10.2);box(3,.14,.18,LAC,x,PY+.72,-10.2);box(3,.14,.18,LAC,x,PY+3.28,-10.2);</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p1"><span class="s1">mk(new T.PlaneGeometry(3,5),0x8a2a24,0,PY+.02,-12.6).rotation.x=-Math.PI/2;</span></p>
+<p class="p1"><span class="s1">box(17.4,.5,.6,0x7a2b22,0,PY+4.6,-10.2);box(17.4,.25,.9,GOLD,0,PY+4.1,-10.2);</span></p>
+<p class="p1"><span class="s1">box(16.6,1.5,10,LAC,0,PY+5.5,CZ);</span></p>
+<p class="p1"><span class="s1">roof(10.5,8.4,1.6,DARK,0,PY+4.5,CZ);</span></p>
+<p class="p1"><span class="s1">roof(8.6,6.4,2.4,DARK,0,PY+6.3,CZ);</span></p>
+<p class="p1"><span class="s1">cyl(.0,.55,1.2,GOLD,0,PY+8.9,CZ);mk(new T.SphereGeometry(.4,12,10),GOLD,0,PY+9.6,CZ);</span></p>
+<p class="p1"><span class="s1">// statue</span></p>
+<p class="p1"><span class="s1">box(4,.9,3,0x4a2a1f,0,PY+.45,-15.4);</span></p>
+<p class="p1"><span class="s1">cyl(1.1,1.5,1.4,GOLD,0,PY+1.6,-16);</span></p>
+<p class="p1"><span class="s1">cyl(.8,1.0,1.4,GOLD,0,PY+2.9,-16);</span></p>
+<p class="p1"><span class="s1">mk(new T.SphereGeometry(.5,16,12),GOLD,0,PY+4.0,-16);</span></p>
+<p class="p1"><span class="s1">const halo=mk(new T.CircleGeometry(1.6,32),0xffd98a,0,PY+3.4,-17.6,true);</span></p>
+<p class="p1"><span class="s1">for(let k=0;k&lt;12;k++){const a=k/12*6.283,pt=mk(new T.SphereGeometry(.4,10,8),k%2?0xf6dce0:0xf0c8d2,Math.sin(a)*1.45,PY+.95,-16+Math.cos(a)*1.45);pt.scale.set(.55,.3,1.1);pt.rotation.y=a}</span></p>
+<p class="p1"><span class="s1">const sh=mk(new T.SphereGeometry(.9,16,12),GOLD,0,PY+3.5,-16);sh.scale.set(1.35,.8,.85);</span></p>
+<p class="p1"><span class="s1">[-1,1].forEach(s=&gt;{const a=mk(new T.SphereGeometry(.34,10,8),GOLD,s*1.05,PY+2.9,-15.7);a.scale.set(.8,1.7,.8);const e=mk(new T.SphereGeometry(.12,8,6),GOLD,s*.5,PY+4.0,-16);e.scale.set(.4,1.4,.5)});</span></p>
+<p class="p1"><span class="s1">mk(new T.SphereGeometry(.55,12,8),GOLD,0,PY+2.35,-15.4).scale.set(1.1,.5,.7);</span></p>
+<p class="p1"><span class="s1">mk(new T.SphereGeometry(.22,10,8),0x2a3a80,0,PY+4.5,-16);</span></p>
+<p class="p1"><span class="s1">CIR.push([0,-15.8,1.6]);</span></p>
+<p class="p1"><span class="s1">// altar + candles</span></p>
+<p class="p1"><span class="s1">box(3.6,.9,1,0x5a2a1f,0,PY+.45,-13.4);</span></p>
+<p class="p1"><span class="s1">[-1.4,1.4].forEach(x=&gt;{cyl(.08,.08,.6,0xfff2d6,x,PY+1.2,-13.4);mk(new T.SphereGeometry(.1,8,6),0xffb050,x,PY+1.6,-13.4,true)});</span></p>
+<p class="p1"><span class="s1">const warm=new T.PointLight(0xffa860,1.3,16);warm.position.set(0,PY+3,-13.6);S.add(warm);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// gate</span></p>
+<p class="p1"><span class="s1">[-3,3].forEach(x=&gt;{cyl(.4,.45,4.2,LAC,x,2.1,12);CIR.push([x,12,.6])});</span></p>
+<p class="p1"><span class="s1">box(7.4,.5,.9,0x7a2b22,0,3.9,12);box(7.6,.25,1.1,GOLD,0,3.5,12);</span></p>
+<p class="p1"><span class="s1">box(6.6,.9,1.2,LAC,0,4.7,12);</span></p>
+<p class="p1"><span class="s1">roof(5.2,2.6,1.4,DARK,0,5.1,12);</span></p>
+<p class="p1"><span class="s1">mk(new T.SphereGeometry(.28,10,8),GOLD,0,6.75,12);</span></p>
+<p class="p1"><span class="s1">const plq=box(2.4,.8,.1,0x1b1b20,0,4.7,11.35);</span></p>
+<p class="p1"><span class="s1">const pc=document.createElement('canvas');pc.width=256;pc.height=80;const px=pc.getContext('2d');</span></p>
+<p class="p1"><span class="s1">px.fillStyle='#1b1b20';px.fillRect(0,0,256,80);px.fillStyle='#e2b04a';px.font='bold 54px "Songti SC",serif';px.textAlign='center';px.fillText('</span><span class="s2">山　寺</span><span class="s1">',128,60);</span></p>
+<p class="p1"><span class="s1">const pm=new T.Mesh(new T.PlaneGeometry(2.3,.72),new T.MeshBasicMaterial({map:new T.CanvasTexture(pc)}));pm.position.set(0,4.7,11.3);S.add(pm);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// trees</span></p>
+<p class="p1"><span class="s1">function tree(x,z,s){cyl(.5*s,.7*s,3*s,0x4a3426,x,1.5*s,z);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>[[0,4,0,2.4],[1.2,3.4,.6,1.8],[-1.2,3.6,-.5,1.9]].forEach(p=&gt;mk(new T.SphereGeometry(p[3]*s,12,10),0x1f4a35,x+p[0]*s,p[1]*s,z+p[2]*s));CIR.push([x,z,.9*s])}</span></p>
+<p class="p1"><span class="s1">tree(-8,2,1.3);tree(9,6,1.1);tree(-10,-5,1);tree(10.5,-6,1.2);tree(-6,34,1.2);tree(8,36,1);tree(-18,15,1.4);tree(19,10,1.3);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// incense burner</span></p>
+<p class="p1"><span class="s1">cyl(.9,1.1,.5,0x5a4a2e,0,.25,-3);cyl(.75,.9,.9,0x7a5a2e,0,.95,-3);mk(new T.ConeGeometry(.9,.6,12),0x7a5a2e,0,1.7,-3);</span></p>
+<p class="p1"><span class="s1">[-.7,.7].forEach(x=&gt;cyl(.08,.08,1,0x7a5a2e,x,1.35,-3-.0).rotation.z=x&gt;0?.25:-.25);</span></p>
+<p class="p1"><span class="s1">CIR.push([0,-3,1.2]);</span></p>
+<p class="p1"><span class="s1">const sc=document.createElement('canvas');sc.width=sc.height=64;const sx=sc.getContext('2d');</span></p>
+<p class="p1"><span class="s1">const gr=sx.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,64,64);</span></p>
+<p class="p1"><span class="s1">const smT=new T.CanvasTexture(sc),smoke=[];</span></p>
+<p class="p1"><span class="s1">for(let i=0;i&lt;14;i++){const s=new T.Sprite(new T.SpriteMaterial({map:smT,transparent:true,depthWrite:false,fog:true}));S.add(s);smoke.push({s,p:i/14})}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// lanterns</span></p>
+<p class="p1"><span class="s1">const lant=[];</span></p>
+<p class="p1"><span class="s1">function lantern(x,y,z){const l=mk(new T.SphereGeometry(.34,14,10),0xff4a3a,x,y,z,true);l.scale.y=1.2;lant.push(l);mk(new T.CylinderGeometry(.12,.12,.12,8),GOLD,x,y+.45,z)}</span></p>
+<p class="p1"><span class="s1">for(let x=-9;x&lt;=9;x+=3)lantern(x,PY+3.6,-5.9);</span></p>
+<p class="p1"><span class="s1">for(let z=-8;z&lt;=10;z+=3.6){lantern(-13.5,3.1,z);lantern(13.5,3.1,z)}</span></p>
+<p class="p1"><span class="s1">[-2.2,2.2].forEach(x=&gt;lantern(x,3.2,11.2));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p3"><span class="s3">// </span><span class="s1">木鱼与上香</span></p>
+<p class="p1"><span class="s1">const FX=3.2,FZ=-12,IX=-3.2,IZ=-12,BURN=70;</span></p>
+<p class="p1"><span class="s1">let hits=0,fishP=0,curAct=null;</span></p>
+<p class="p1"><span class="s1">const actB=document.getElementById('act');</span></p>
+<p class="p1"><span class="s1">cyl(.58,.64,.25,0x8a2a24,FX,PY+.125,FZ);</span></p>
+<p class="p1"><span class="s1">const fish=mk(new T.SphereGeometry(.36,16,12),0xa5541e,FX,PY+.55,FZ);</span></p>
+<p class="p1"><span class="s1">mk(new T.BoxGeometry(.5,.05,.06),0x2a1208,FX,PY+.5,FZ+.32);</span></p>
+<p class="p1"><span class="s1">const mal=new T.Group();mal.position.set(FX,PY+1.55,FZ);S.add(mal);</span></p>
+<p class="p1"><span class="s1">const mh=new T.Mesh(new T.CylinderGeometry(.025,.03,.7,8),new T.MeshLambertMaterial({color:0x6a3a1a}));mh.position.y=-.35;mal.add(mh);</span></p>
+<p class="p1"><span class="s1">const mt=new T.Mesh(new T.SphereGeometry(.08,10,8),new T.MeshLambertMaterial({color:0xc08a3a}));mt.position.y=-.7;mal.add(mt);</span></p>
+<p class="p1"><span class="s1">cyl(.4,.3,.45,0x7a5a2e,IX,PY+.22,IZ);cyl(.38,.38,.05,0x2a2a30,IX,PY+.44,IZ);</span></p>
+<p class="p1"><span class="s1">const sticks=[];</span></p>
+<p class="p1"><span class="s1">for(let i=0;i&lt;5;i++){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const x=IX-.2+i*.1,z=IZ+(i%2?.04:-.04);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const s=cyl(.012,.012,.55,0x7a3a1a,x,PY+.7,z);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const tip=mk(new T.SphereGeometry(.035,8,6),0x331100,x,PY+.98,z,true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sm=[0,1,2].map(()=&gt;{const sp=new T.Sprite(new T.SpriteMaterial({map:smT,transparent:true,depthWrite:false,opacity:0}));sp.visible=false;S.add(sp);return sp});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>sticks.push({s,tip,sm,t:0,x,z});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">CIR.push([FX,FZ,.6],[IX,IZ,.55]);</span></p>
+<p class="p1"><span class="s1">let AC;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}</span></p>
+<p class="p1"><span class="s1">function tok(){try{const a=ac(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(380,t+.12);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.25)}catch(e){}}</span></p>
+<p class="p1"><span class="s1">function chime(){try{const a=ac(),t=a.currentTime;[880,1320].forEach((f,i)=&gt;{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.7)})}catch(e){}}</span></p>
+<p class="p1"><span class="s1">function hit(){hits++;fishP=1;tok()}</span></p>
+<p class="p1"><span class="s1">function light(){const s=sticks.find(o=&gt;o.t&lt;=0);if(!s)return;s.t=BURN;s.s.scale.y=1;s.s.position.y=PY+.7;chime()}</span></p>
+<p class="p1"><span class="s1">const litN=()=&gt;sticks.filter(o=&gt;o.t&gt;0).length;</span></p>
+<p class="p1"><span class="s1">function anim(dt,tm){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>fishP=Math.max(0,fishP-dt*4);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>fish.scale.set(1.1*(1+.08*fishP),.85*(1-.22*fishP),.9*(1+.08*fishP));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>mal.rotation.z=.9*(1-fishP);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>sticks.forEach((o,i)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(o.t&gt;0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>o.t-=dt;const k=Math.max(0,o.t/BURN),sy=.45+.55*k,bot=PY+.425;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>o.s.scale.y=sy;o.s.position.y=bot+.275*sy;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>o.tip.position.y=bot+.55*sy;o.tip.material.color.setHex(0xff5a1a);o.tip.scale.setScalar(.8+.4*Math.sin(tm*10+i));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>o.sm.forEach((sp,j)=&gt;{const p=(tm*.25+j/3+i*.2)%1;sp.visible=true;sp.position.set(o.x+Math.sin(p*7+i)*.06*p,o.tip.position.y+p*1.4,o.z);sp.scale.setScalar(.12+p*.5);sp.material.opacity=.5*(1-p)});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}else{o.tip.material.color.setHex(0x331100);o.tip.scale.setScalar(1);o.sm.forEach(sp=&gt;sp.visible=false)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">actB.addEventListener('pointerdown',e=&gt;{e.preventDefault();e.stopPropagation();if(curAct)curAct.fn()});</span></p>
+<p class="p1"><span class="s1">addEventListener('keydown',e=&gt;{if(e.key.toLowerCase()==='e'&amp;&amp;curAct&amp;&amp;!e.repeat)curAct.fn()});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">[[0,3.5,9],[-10,3.5,-1],[10,3.5,-1]].forEach(p=&gt;{const l=new T.PointLight(0xff8a50,.9,14);l.position.set(p[0],p[1],p[2]);S.add(l)});</span></p>
+<p class="p1"><span class="s1">// points of interest</span></p>
+<p class="p1"><span class="s1">const POI=[[0,12,5,'</span><span class="s2">山门</span><span class="s1">','</span><span class="s2">寺院的入口。跨过门槛，意味着从日常进入清静。</span><span class="s1">'],</span></p>
+<p class="p3"><span class="s3">[-8,2,4.5,'</span><span class="s1">古树</span><span class="s3">','</span><span class="s1">古树常被看作寺院的守护者，树龄往往比殿宇还长。</span><span class="s3">'],</span></p>
+<p class="p3"><span class="s3">[0,-3,3.5,'</span><span class="s1">香炉</span><span class="s3">','</span><span class="s1">香客在这里敬香，青烟象征心意上达。</span><span class="s3">'],</span></p>
+<p class="p3"><span class="s3">[0,-11,5,'</span><span class="s1">大殿</span><span class="s3">','</span><span class="s1">大殿是寺院的中心。重檐屋顶、红柱和斗拱是中国传统木构建筑的典型样子。</span><span class="s3">'],</span></p>
+<p class="p3"><span class="s3">[0,-15.5,3,'</span><span class="s1">主尊</span><span class="s3">','</span><span class="s1">殿内供奉的主尊像，周围的烛光让空间安静下来。</span><span class="s3">'],</span></p>
+<p class="p1"><span class="s1">[FX,FZ,2.6,'</span><span class="s2">木鱼</span><span class="s1">',()=&gt;`</span><span class="s2">木鱼是诵经时用来打节拍的法器，敲击声也能帮人把注意力收回来。已敲</span><span class="s1"> ${hits} </span><span class="s2">下。</span><span class="s1">`,{label:'</span><span class="s2">敲木鱼</span><span class="s1">',fn:hit}],</span></p>
+<p class="p1"><span class="s1">[IX,IZ,2.6,'</span><span class="s2">上香</span><span class="s1">',()=&gt;`</span><span class="s2">上香是表达敬意、让心安静下来的仪式。已点</span><span class="s1"> ${litN()} / 5 </span><span class="s2">炷，每炷约</span><span class="s1"> ${BURN} </span><span class="s2">秒燃尽。</span><span class="s1">`,{label:()=&gt;litN()&lt;5?'</span><span class="s2">点香</span><span class="s1">':'',fn:light}]];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// movement / collision</span></p>
+<p class="p1"><span class="s1">function gh(x,z){if(Math.abs(x)&lt;10.5&amp;&amp;z&lt;-6.6){return PY*Math.min(1,Math.max(0,(-6.6-z)/2.4))}return 0}</span></p>
+<p class="p1"><span class="s1">let yaw=0,pitch=0,eye=1.6;const keys={},mv={x:0,y:0};</span></p>
+<p class="p1"><span class="s1">addEventListener('keydown',e=&gt;keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=&gt;keys[e.key.toLowerCase()]=0);</span></p>
+<p class="p1"><span class="s1">let drag=null;const cv=R.domElement;</span></p>
+<p class="p1"><span class="s1">cv.addEventListener('pointerdown',e=&gt;{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});</span></p>
+<p class="p1"><span class="s1">cv.addEventListener('pointermove',e=&gt;{if(!drag)return;yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch-(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]});</span></p>
+<p class="p1"><span class="s1">cv.addEventListener('pointerup',()=&gt;drag=null);</span></p>
+<p class="p1"><span class="s1">const st=document.getElementById('stick'),kb=document.getElementById('knob');</span></p>
+<p class="p1"><span class="s1">function sm(e){const r=st.getBoundingClientRect(),t=e.touches[0];let dx=t.clientX-(r.left+55),dy=t.clientY-(r.top+55);const d=Math.hypot(dx,dy),m=45;if(d&gt;m){dx*=m/d;dy*=m/d}kb.style.transform=`translate(${dx}px,${dy}px)`;mv.x=dx/m;mv.y=-dy/m;e.preventDefault()}</span></p>
+<p class="p1"><span class="s1">st.addEventListener('touchstart',sm,{passive:false});st.addEventListener('touchmove',sm,{passive:false});</span></p>
+<p class="p1"><span class="s1">st.addEventListener('touchend',()=&gt;{mv.x=mv.y=0;kb.style.transform=''});</span></p>
+<p class="p1"><span class="s1">const HB=[[-8.2,-7.8,-18,-13],[7.8,8.2,-18,-13],[-8.2,8.2,-18.1,-17.7],[-7.5,-1.5,-10.4,-10],[1.5,7.5,-10.4,-10]];</span></p>
+<p class="p1"><span class="s1">function collide(p){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>[...AB,...HB].forEach(b=&gt;{const cx=Math.max(b[0],Math.min(b[1],p.x)),cz=Math.max(b[2],Math.min(b[3],p.z)),dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);if(d&lt;.45&amp;&amp;d&gt;0){p.x=cx+dx/d*.45;p.z=cz+dz/d*.45}});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>CIR.forEach(c=&gt;{const dx=p.x-c[0],dz=p.z-c[1],d=Math.hypot(dx,dz),r=c[2]+.3;if(d&lt;r&amp;&amp;d&gt;0){p.x=c[0]+dx/d*r;p.z=c[1]+dz/d*r}});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>p.x=Math.max(-40,Math.min(40,p.x));p.z=Math.max(-18.5,Math.min(40,p.z));</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">const cap=document.getElementById('cap');let last='';</span></p>
+<p class="p1"><span class="s1">function say(t,d){const k=t+d;if(k===last)return;last=k;if(!t){cap.classList.remove('on');return}cap.innerHTML=`&lt;i&gt;${t}&lt;/i&gt;${d}`;cap.classList.add('on')}</span></p>
+<p class="p1"><span class="s1">const clock=new T.Clock();</span></p>
+<p class="p1"><span class="s1">function tick(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const dt=Math.min(clock.getDelta(),.05),tm=clock.elapsedTime;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let ix=mv.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=mv.y+(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const L=Math.hypot(ix,iy);if(L&gt;1){ix/=L;iy/=L}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sp=3.6*dt,sy=Math.sin(yaw),cy=Math.cos(yaw);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>C.position.x+=(-sy*iy+cy*ix)*sp;C.position.z+=(-cy*iy-sy*ix)*sp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>collide(C.position);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>eye+=(1.6+gh(C.position.x,C.position.z)-eye)*Math.min(1,dt*8);C.position.y=eye;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>C.rotation.set(pitch,yaw,0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>lant.forEach((l,i)=&gt;l.position.y+=Math.sin(tm*1.5+i)*.0015);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>anim(dt,tm);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>warm.intensity=1.2+Math.sin(tm*9)*.08+Math.sin(tm*23)*.05;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>smoke.forEach(o=&gt;{o.p=(o.p+dt*.12)%1;o.s.position.set(Math.sin(o.p*8+o.s.id)*.25*o.p,2+o.p*4,-3);o.s.scale.setScalar(.5+o.p*2.2);o.s.material.opacity=1-o.p});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let best=null,bd=1e9;POI.forEach(p=&gt;{const d=Math.hypot(C.position.x-p[0],C.position.z-p[1]);if(d&lt;p[2]&amp;&amp;d&lt;bd){bd=d;best=p}});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>best?say(best[3],typeof best[4]==='function'?best[4]():best[4]):say('','');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>curAct=best&amp;&amp;best[5]?best[5]:null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const lbl=curAct?(typeof curAct.label==='function'?curAct.label():curAct.label):'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(lbl){actB.textContent=lbl;actB.classList.add('on')}else actB.classList.remove('on');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>R.render(S,C);requestAnimationFrame(tick);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">tick();</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
